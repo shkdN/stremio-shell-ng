@@ -9,7 +9,7 @@ jobs:
     runs-on: windows-latest
     strategy:
       matrix:
-        ref: [main, fix-splash-white-border]
+        ref: [feat-animated-splash]
     steps:
     - uses: actions/checkout@v6
       with:
