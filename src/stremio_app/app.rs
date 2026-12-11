@@ -243,6 +243,8 @@ impl MainWindow {
         self.tray.tray_show_hide.set_checked(!self.start_hidden);
         if self.no_splash {
             self.splash_screen.hide();
+        } else {
+            self.splash_screen.start();
         }
 
         let player_channel = self.player.channel.borrow();
