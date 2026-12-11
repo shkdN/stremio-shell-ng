@@ -9,7 +9,7 @@ jobs:
     runs-on: windows-latest
     strategy:
       matrix:
-        ref: [feat-splash-v2]
+        ref: [feat-splash-turn]
     steps:
     - uses: actions/checkout@v6
       with:
