@@ -1,0 +1,28 @@
+name: Preview builds
+
+on:
+  push:
+    branches: [ci-builds]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        ref: [main, fix-splash-white-border]
+    steps:
+    - uses: actions/checkout@v6
+      with:
+        ref: ${{ matrix.ref }}
+    - uses: actions-rust-lang/setup-rust-toolchain@v1
+      with:
+        toolchain: stable
+        target: x86_64-pc-windows-msvc
+    - name: Use a separate instance pipe so it can run next to an installed Stremio
+      shell: pwsh
+      run: (Get-Content src/stremio_app/constants.rs) -replace 'com\.stremio5\.', 'com.stremio5.preview.' | Set-Content src/stremio_app/constants.rs
+    - run: cargo build --release --target x86_64-pc-windows-msvc
+    - uses: actions/upload-artifact@v4
+      with:
+        name: stremio-shell-ng-${{ matrix.ref }}
+        path: target/x86_64-pc-windows-msvc/release/stremio-shell-ng.exe
