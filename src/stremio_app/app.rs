@@ -153,6 +153,9 @@ pub struct MainWindow {
     #[nwg_events(OnNotice: [Self::on_hide_splash_notice] )]
     pub hide_splash_notice: nwg::Notice,
     #[nwg_control]
+    #[nwg_events(OnNotice: [Self::on_splash_player_notice] )]
+    pub splash_player_notice: nwg::Notice,
+    #[nwg_control]
     #[nwg_events(OnNotice: [Self::on_focus_notice] )]
     pub focus_notice: nwg::Notice,
     #[nwg_control]
@@ -243,6 +246,8 @@ impl MainWindow {
         self.tray.tray_show_hide.set_checked(!self.start_hidden);
         if self.no_splash {
             self.splash_screen.hide();
+        } else {
+            self.splash_screen.start(self.splash_player_notice.sender());
         }
 
         let player_channel = self.player.channel.borrow();
@@ -918,7 +923,10 @@ impl MainWindow {
         }
     }
     fn on_hide_splash_notice(&self) {
-        self.splash_screen.hide();
+        self.splash_screen.finish();
+    }
+    fn on_splash_player_notice(&self) {
+        self.splash_screen.on_player_notice();
     }
     fn on_cache_directory_notice(&self) {
         let request = self.requested_cache_directory.lock().unwrap().clone();

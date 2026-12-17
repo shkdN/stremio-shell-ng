@@ -191,6 +191,8 @@ Source: "{#SourcePath}..\bin\swresample-3.dll"; DestDir: "{app}"; Flags: ignorev
 Source: "{#SourcePath}..\bin\swscale-5.dll"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourcePath}..\bin\vcruntime140.dll"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourcePath}..\bin\vcruntime140_1.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#SourcePath}..\images\splash.mp4"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#SourcePath}..\images\splash.jpg"; DestDir: "{app}"; Flags: ignoreversion
 
 
 [Registry]
