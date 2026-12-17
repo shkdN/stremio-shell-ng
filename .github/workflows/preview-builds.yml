@@ -9,7 +9,7 @@ jobs:
     runs-on: windows-latest
     strategy:
       matrix:
-        ref: [feat-splash-turn]
+        ref: [splash-video]
     steps:
     - uses: actions/checkout@v6
       with:
@@ -22,7 +22,9 @@ jobs:
     - uses: actions/upload-artifact@v4
       with:
         name: formatted-${{ matrix.ref }}
-        path: src/stremio_app/splash.rs
+        path: |
+          src/stremio_app/splash.rs
+          src/stremio_app/app.rs
     - name: Use a separate instance pipe so it can run next to an installed Stremio
       shell: pwsh
       run: (Get-Content src/stremio_app/constants.rs) -replace 'com\.stremio5\.', 'com.stremio5.preview.' | Set-Content src/stremio_app/constants.rs
